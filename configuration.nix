@@ -55,9 +55,27 @@ in
     };
   };
 
+  # ─── Desktop: Hyprland ──────────────────────────────────────────────────
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true; # modern way to launch the session
+  };
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
   # ─── Packages ───────────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
+    # Desktop utilities that pair well with Hyprland
+    ghostty     # primary terminal (no NixOS module at this nixpkgs rev; install as package)
+    kitty
     vim
+    grim        # screenshots
+    slurp       # region selection for screenshots
+    wl-clipboard
+    wofi        # app launcher
+    foot        # fallback terminal (Ghostty above is primary)
 
     # Essentials
     git
