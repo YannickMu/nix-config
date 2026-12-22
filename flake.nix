@@ -4,9 +4,15 @@
   inputs = {
     # Unstable gives us recent versions of Ghostty, Zed and Hyprland options.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    # Per-user dotfiles (home.nix). master tracks nixos-unstable.
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     # Rebuild with:  sudo nixos-rebuild switch --flake /etc/nix-config#lappy
     nixosConfigurations.lappy = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -14,6 +20,7 @@
       modules = [
         ./configuration.nix
         ./hardware-configuration.nix
+        home-manager.nixosModules.home-manager
       ];
     };
 
@@ -26,6 +33,7 @@
       modules = [
         ./configuration.nix
         ./vm-hardware.nix
+        home-manager.nixosModules.home-manager
       ];
     };
   };

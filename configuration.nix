@@ -64,20 +64,35 @@ in
     enable = true;
     withUWSM = true; # modern way to launch the session
   };
-  # Screen lock + idle daemon (configs: ~/.config/hypr/hyprlock.conf, hypridle.conf)
+  # Screen lock + idle daemon (configs in ./hypr/, placed in ~/.config/hypr by home.nix)
   programs.hyprlock.enable = true;
   services.hypridle.enable = true;
+  # hyprlock does fingerprint auth itself (auth { fingerprint:enabled } in
+  # hyprlock.conf); keep pam_fprintd out of its PAM stack so they don't both
+  # grab the reader and password unlock doesn't wait for a fingerprint timeout.
+  security.pam.services.hyprlock.fprintAuth = false;
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
+  # ─── Home Manager: per-user dotfiles (see home.nix) ─────────────────────
+  home-manager = {
+    useGlobalPkgs = true;              # reuse this system's nixpkgs (incl. allowUnfree)
+    useUserPackages = true;            # HM packages go to /etc/profiles/per-user
+    backupFileExtension = "hm-backup"; # move existing files aside instead of failing
+    users.${username} = {
+      imports = [ ./home.nix ];
+      home.stateVersion = stateVersion;
+    };
+  };
+
   # ─── Fonts ──────────────────────────────────────────────────────────────
-  fonts.packages = [ pkgs.nerd-fonts.fira-code ]; # "FiraCode Nerd Font"
+  fonts.packages = [ pkgs.nerd-fonts.fira-code ]; # "FiraCode Nerd Font" (hyprlock labels)
 
   # ─── Bluetooth ──────────────────────────────────────────────────────────
   hardware.bluetooth.enable = true;
-  services.blueman.enable = true; # blueman-manager + blueman-applet tray icon
+  services.blueman.enable = true; # blueman-manager + blueman-applet (started by hyprland.lua)
 
   # ─── File manager: Thunar ───────────────────────────────────────────────
   programs.thunar.enable = true;
@@ -98,9 +113,9 @@ in
     foot        # fallback terminal (Ghostty above is primary)
     swaynotificationcenter # notification daemon (`swaync`), shows notify-send messages
     libnotify   # provides the notify-send command itself
-    wlogout     # power menu
+    wlogout     # power menu (SUPER+Esc)
     bibata-cursors # Bibata-Modern-Ice cursor theme
-    brightnessctl  # screen brightness control
+    brightnessctl  # brightness keys + hypridle dimming
     fastfetch
 
     # Music & media
