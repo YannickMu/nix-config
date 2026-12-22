@@ -82,6 +82,7 @@ in
     slurp       # region selection for screenshots
     wl-clipboard
     wofi        # app launcher
+    awww        # wallpaper daemon (formerly swww): `awww-daemon`, then `awww img <file>`
     foot        # fallback terminal (Ghostty above is primary)
 
     # Music & media
