@@ -14,4 +14,8 @@
     "ghostty/config.ghostty".source = ./ghostty/config.ghostty;
     "./starship.toml".source = ./config/starship.toml;
   };
+  xdg.configFile."Quickshell" = {
+    source = ./quickshell;
+    recursive = true;
+  };
 }
