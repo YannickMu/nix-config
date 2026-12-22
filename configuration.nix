@@ -201,6 +201,11 @@ in
   # services.fprintd.tod.enable = true;
   # services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix;
 
+  security.pam.services = {
+    sudo.fprintAuth = true;
+    login.fprintAuth = true;
+  }
+
   # ─── VPN (openvpn) ──────────────────────────────────────────────────────
   # Put your .ovpn file(s) at the path below, then:
   #   sudo systemctl start openvpn-<name>
