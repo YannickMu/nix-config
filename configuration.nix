@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, isVM, ... }:
 
 let
   # ─── EDIT ME ────────────────────────────────────────────────────────────
@@ -82,9 +82,10 @@ in
     audacity
     ffmpeg
 
-    # Communication
+    # Communication (skipped in the VM — see flake.nix isVM flag)
+  ] ++ lib.optionals (!isVM) [
     discord
-
+  ] ++ [
     # Games (from our earlier chat 🙂)
     prismlauncher  # Minecraft
 

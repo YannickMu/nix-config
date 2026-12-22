@@ -10,7 +10,7 @@
     # Rebuild with:  sudo nixos-rebuild switch --flake /etc/nix-config#lappy
     nixosConfigurations.lappy = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = inputs;
+      specialArgs = inputs // { isVM = false; };
       modules = [
         ./configuration.nix
         ./hardware-configuration.nix
@@ -21,7 +21,8 @@
     # aarch64 so it runs under native virtualization on Apple Silicon.
     nixosConfigurations.vm-mac-nex = nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
-      specialArgs = inputs;
+      # isVM lets configuration.nix skip laptop-only bits (Discord) in the VM
+      specialArgs = inputs // { isVM = true; };
       modules = [
         ./configuration.nix
         ./vm-hardware.nix
