@@ -26,6 +26,7 @@ in
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+  virtualisation.docker.enable = true;
 
   # ─── Networking ─────────────────────────────────────────────────────────
   networking.hostName = "lappy";
@@ -117,6 +118,7 @@ in
     bibata-cursors # Bibata-Modern-Ice cursor theme
     brightnessctl  # brightness keys + hypridle dimming
     fastfetch
+    obsidian
 
     # Music & media
     musescore    # MuseScore 4
@@ -177,7 +179,6 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true; # useful if you ever go beyond notation into DAWs
   };
 
   # --- SSH service --------------------------------------------------------
@@ -204,7 +205,7 @@ in
   security.pam.services = {
     sudo.fprintAuth = true;
     login.fprintAuth = true;
-  }
+  };
 
   # ─── VPN (openvpn) ──────────────────────────────────────────────────────
   # Put your .ovpn file(s) at the path below, then:
