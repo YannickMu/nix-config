@@ -149,6 +149,11 @@ in
   # ─── Browser ────────────────────────────────────────────────────────────
   programs.firefox.enable = true;
 
+  programs.thunderbird = {
+    enable = true;
+    languagePacks = [ "de" "en-GB" ];
+  };
+
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
