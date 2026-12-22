@@ -72,6 +72,10 @@ in
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
+  # ─── Bluetooth ──────────────────────────────────────────────────────────
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true; # blueman-manager + blueman-applet tray icon
+
   # ─── Packages ───────────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     # Desktop utilities that pair well with Hyprland
