@@ -64,6 +64,9 @@ in
     enable = true;
     withUWSM = true; # modern way to launch the session
   };
+  # Screen lock + idle daemon (configs: ~/.config/hypr/hyprlock.conf, hypridle.conf)
+  programs.hyprlock.enable = true;
+  services.hypridle.enable = true;
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
