@@ -12,6 +12,7 @@
     "hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
     "hypr/hypridle.conf".source = ./hypr/hypridle.conf;
     "ghostty/config.ghostty".source = ./ghostty/config.ghostty;
+    "wallpaper/wallpaper.gif".source = ./wallpaper/wallpaper.gif;
     "./starship.toml".source = ./config/starship.toml;
   };
   xdg.configFile."Quickshell" = {
