@@ -76,6 +76,11 @@ in
   hardware.bluetooth.enable = true;
   services.blueman.enable = true; # blueman-manager + blueman-applet tray icon
 
+  # ─── File manager: Thunar ───────────────────────────────────────────────
+  programs.thunar.enable = true;
+  services.gvfs.enable = true;    # trash, USB/phone mounting in Thunar
+  services.tumbler.enable = true; # thumbnails in Thunar
+
   # ─── Packages ───────────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     # Desktop utilities that pair well with Hyprland
