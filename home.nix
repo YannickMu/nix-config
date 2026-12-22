@@ -11,7 +11,7 @@
     "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
     "hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
     "hypr/hypridle.conf".source = ./hypr/hypridle.conf;
-    "ghostty/ghostty.conf".source = ./ghostty/ghostty.conf;
+    "ghostty/config.ghostty".source = ./ghostty/config.ghostty;
     "./starship.toml".source = ./config/starship.toml;
   };
 }
