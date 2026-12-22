@@ -126,6 +126,7 @@ in
     fastfetch
     obsidian
     keepassxc
+    quickshell
 
     # Music & media
     musescore    # MuseScore 4
