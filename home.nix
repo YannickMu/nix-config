@@ -19,4 +19,8 @@
     source = ./quickshell;
     recursive = true;
   };
+  xdg.configFile."wlogout" = {
+    source = ./wlogout;
+    recursive = true;
+  };
 }

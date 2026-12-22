@@ -231,7 +231,7 @@ local mainMod = "SUPER"
 -- (former ~/.config/... helper scripts are inlined: NixOS has no /bin/bash
 -- for their shebangs, and hard-coded home paths aren't needed anymore)
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("wlogout -sb 2"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("sh ~/.config/wlogout/start.sh"))
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
 hl.bind(mainMod .. " + N",      hl.dsp.exec_cmd(menu))
