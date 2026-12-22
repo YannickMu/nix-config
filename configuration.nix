@@ -7,6 +7,9 @@ let
   consoleKeyMap = "de_CH-latin1"; # text console + LUKS passphrase prompt (kbd keymap name)
   xkbLayout = "ch";               # X11/xkb layout name (Swiss German); Hyprland needs kb_layout in hyprland.conf
   stateVersion = "26.11";         # NixOS release you first install with — never change afterwards
+  # SSH public keys allowed to log in to lappy (key-only there), e.g.
+  # "ssh-ed25519 AAAA... you@macbook"
+  sshKeys = [ ];
 in
 {
   # ─── Boot ───────────────────────────────────────────────────────────────
@@ -40,6 +43,7 @@ in
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "audio" "video" ];
     shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = sshKeys;
   };
   security.sudo.wheelNeedsPassword = true;
 
@@ -117,6 +121,21 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true; # useful if you ever go beyond notation into DAWs
+  };
+
+  # --- SSH service --------------------------------------------------------
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      # Passwords only in the VM; lappy is key-only (add keys to sshKeys above)
+      PasswordAuthentication = isVM;
+      KbdInteractiveAuthentication = isVM;
+      PermitRootLogin = "no";
+      AllowUsers = [ username ];
+      MaxAuthTries = 3;
+      PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+    };
   };
 
   # ─── Fingerprint (fprintd) ──────────────────────────────────────────────
