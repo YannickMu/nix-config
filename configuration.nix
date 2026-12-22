@@ -77,10 +77,36 @@ in
     wofi        # app launcher
     foot        # fallback terminal (Ghostty above is primary)
 
+    # Music & media
+    musescore    # MuseScore 4
+    audacity
+    ffmpeg
+
+    # Communication
+    discord
+
+    # Games (from our earlier chat 🙂)
+    prismlauncher  # Minecraft
+
     # Essentials
     git
     wget
+
+    zed-editor  # editor (no NixOS module at this nixpkgs rev; install as package)
   ];
+
+  # ─── Terminals / editors ────────────────────────────────────────────────
+  # Note: both programs.ghostty and programs.zed-editor (NixOS modules) were
+  # removed from nixpkgs unstable at this rev, so both are installed as plain
+  # packages in systemPackages above.
+  # Ghostty reads its config from ~/.config/ghostty/config (XDG), per-user;
+  # Zed reads ~/.config/zed/settings.json likewise.
+
+  # ─── Browser ────────────────────────────────────────────────────────────
+  programs.firefox.enable = true;
+
+  # ─── Music & media ──────────────────────────────────────────────────────
+  # (MuseScore, Audacity, ffmpeg and Prism Launcher are in systemPackages above)
 
   # Audio: PipeWire (replaces PulseAudio/JACK, needed for a modern desktop)
   security.rtkit.enable = true;
@@ -91,6 +117,9 @@ in
     pulse.enable = true;
     jack.enable = true; # useful if you ever go beyond notation into DAWs
   };
+
+  # Allow unfree packages (Discord, some codecs)
+  nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = stateVersion; # set in the EDIT ME block
 }
