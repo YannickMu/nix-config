@@ -75,7 +75,7 @@ local menu       = "wofi --show drun"
 -- pulseaudio — neither is started here.)
 hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("awww img ~/.config/wallpaper/wallpaper.gif")
+    hl.exec_cmd("sleep 1; awww img ~/.config/wallpaper/wallpaper.gif")
     hl.exec_cmd("swaync")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 15")
     hl.exec_cmd("blueman-applet")
