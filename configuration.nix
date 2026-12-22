@@ -72,6 +72,9 @@ in
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
+  # ─── Fonts ──────────────────────────────────────────────────────────────
+  fonts.packages = [ pkgs.nerd-fonts.fira-code ]; # "FiraCode Nerd Font"
+
   # ─── Bluetooth ──────────────────────────────────────────────────────────
   hardware.bluetooth.enable = true;
   services.blueman.enable = true; # blueman-manager + blueman-applet tray icon
@@ -93,6 +96,12 @@ in
     wofi        # app launcher
     awww        # wallpaper daemon (formerly swww): `awww-daemon`, then `awww img <file>`
     foot        # fallback terminal (Ghostty above is primary)
+    swaynotificationcenter # notification daemon (`swaync`), shows notify-send messages
+    libnotify   # provides the notify-send command itself
+    wlogout     # power menu
+    bibata-cursors # Bibata-Modern-Ice cursor theme
+    brightnessctl  # screen brightness control
+    fastfetch
 
     # Music & media
     musescore    # MuseScore 4
