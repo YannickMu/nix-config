@@ -82,5 +82,15 @@ in
     wget
   ];
 
+  # Audio: PipeWire (replaces PulseAudio/JACK, needed for a modern desktop)
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true; # useful if you ever go beyond notation into DAWs
+  };
+
   system.stateVersion = stateVersion; # set in the EDIT ME block
 }
