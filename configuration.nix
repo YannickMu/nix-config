@@ -118,6 +118,18 @@ in
     jack.enable = true; # useful if you ever go beyond notation into DAWs
   };
 
+  # ─── Fingerprint (fprintd) ──────────────────────────────────────────────
+  services.fprintd.enable = true;
+  # NOTE: some laptop sensors (e.g. newer Goodix ones) need vendor drivers:
+  # services.fprintd.tod.enable = true;
+  # services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix;
+
+  # ─── Misc system services ───────────────────────────────────────────────
+  services.fwupd.enable = true;  # firmware updates
+  # Wi-Fi/Bluetooth firmware blobs + CPU microcode (off by default; installer has it on)
+  hardware.enableRedistributableFirmware = true;
+  programs.gnupg.agent.enable = true;
+
   # Allow unfree packages (Discord, some codecs)
   nixpkgs.config.allowUnfree = true;
 
