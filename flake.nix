@@ -16,5 +16,16 @@
         ./hardware-configuration.nix
       ];
     };
+
+    # VM test host (UTM/QEMU on a Mac — see README "Try it in a VM first").
+    # aarch64 so it runs under native virtualization on Apple Silicon.
+    nixosConfigurations.vm-mac-nex = nixpkgs.lib.nixosSystem {
+      system = "aarch64-linux";
+      specialArgs = inputs;
+      modules = [
+        ./configuration.nix
+        ./vm-hardware.nix
+      ];
+    };
   };
 }
