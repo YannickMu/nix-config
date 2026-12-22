@@ -9,7 +9,7 @@ let
   stateVersion = "26.11";         # NixOS release you first install with — never change afterwards
   # SSH public keys allowed to log in to lappy (key-only there), e.g.
   # "ssh-ed25519 AAAA... you@macbook"
-  sshKeys = [ ];
+  sshKeys = [ "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIN4ONG+2GoLiu6Yaeifod48yTGfnWmethmG8ayf4ivnoAAAABHNzaDo= ssh:" ];
 in
 {
   # ─── Boot ───────────────────────────────────────────────────────────────
