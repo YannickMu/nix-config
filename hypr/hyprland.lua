@@ -50,11 +50,6 @@ hl.monitor({
 
 -- require("monitors")  -- source = ~/.config/hypr/monitors.conf
 
-hl.layer_rule({
-    match = { namespace = "waybar" },
-    blur  = true,
-})
-
 hl.config({
     xwayland = {
         force_zero_scaling = true,
@@ -83,6 +78,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 15")
     hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("qs -p ~/.config/Quickshell/.")
 end)
 
 -- exec: runs on every config reload (waits for awww-daemon on first start)
