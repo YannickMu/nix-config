@@ -125,6 +125,18 @@ in
   # services.fprintd.tod.enable = true;
   # services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix;
 
+  # ─── VPN (openvpn) ──────────────────────────────────────────────────────
+  # Put your .ovpn file(s) at the path below, then:
+  #   sudo systemctl start openvpn-<name>
+  services.openvpn.servers = {
+    # TODO: rename "personal" and point to your real .ovpn file
+    personal = {
+      config = '' config /etc/nixos/vpn/personal.ovpn '';
+      updateResolvConf = true; # keep DNS in sync while the tunnel is up
+      autoStart = !isVM; # the VM has no .ovpn file, so don't start it at boot there
+    };
+  };
+
   # ─── Misc system services ───────────────────────────────────────────────
   services.fwupd.enable = true;  # firmware updates
   # Wi-Fi/Bluetooth firmware blobs + CPU microcode (off by default; installer has it on)
