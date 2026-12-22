@@ -147,6 +147,26 @@ in
   # ─── Browser ────────────────────────────────────────────────────────────
   programs.firefox.enable = true;
 
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+
+    settings = {
+      add_newline = false;
+      command_timeout = 1300;
+      scan_timeout = 50;
+      format = "$username$hostname$directory$git_branch$git_status$nix_shell$character";
+      character = {
+        success_symbol = "[❯](bold green)";
+        error_symbol = "[❯](bold red)";
+      };
+      nix_shell = {
+        symbol = " ";
+        format = "[$symbol]($style)";
+      };
+    };
+  };
+
   # ─── Music & media ──────────────────────────────────────────────────────
   # (MuseScore, Audacity, ffmpeg and Prism Launcher are in systemPackages above)
 
