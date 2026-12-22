@@ -119,6 +119,7 @@ in
     brightnessctl  # brightness keys + hypridle dimming
     fastfetch
     obsidian
+    keepassxc
 
     # Music & media
     musescore    # MuseScore 4
