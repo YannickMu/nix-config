@@ -1,2 +1,6 @@
 theme = Brogrammer
-font = FiraCode Nerd Font Mono
+font-family = FiraCode Nerd Font Mono
+
+background-opacity = 0.7
+background-opacity-cells = true
+background-blur = true

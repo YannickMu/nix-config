@@ -61,7 +61,7 @@ hl.config({
 -- MY PROGRAMS --
 -----------------
 
-local terminal   = "kitty"
+local terminal   = "ghostty"
 local fileManager = "thunar"
 local menu       = "wofi --show drun"
 
@@ -310,3 +310,4 @@ hl.window_rule({
     border_size = 0,
     rounding    = 20,
 })
+
