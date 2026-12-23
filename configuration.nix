@@ -131,6 +131,7 @@ in
     obsidian
     keepassxc
     quickshell
+    htop
 
     # Music & media
     musescore    # MuseScore 4
