@@ -30,6 +30,10 @@ in
 
   # ─── Networking ─────────────────────────────────────────────────────────
   networking.hostName = "lappy";
+  services.resolved = {
+    enable = true;
+    settings.Resolve.FallbackDNS = [ "1.1.1.1" ]; # configure cloudflare dns server as backup
+  };
   networking.networkmanager.enable = true;
   services.tailscale.enable = true;
   networking.firewall = {
