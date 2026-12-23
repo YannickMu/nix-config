@@ -242,8 +242,8 @@ hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J",      hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + Tab",    hl.dsp.window.fullscreen(1))
-hl.bind(mainMod .. " + F",      hl.dsp.window.fullscreen(0))
+hl.bind(mainMod .. " + Tab",    hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + F",      hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd('mkdir -p ~/Bilder/Screenshots && grim -g "$(slurp)" ~/Bilder/Screenshots/"$(date +%s)_Capture.png"'))
 
 -- Move focus with arrow keys
