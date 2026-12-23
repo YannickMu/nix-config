@@ -27,6 +27,13 @@ in
     options = "--delete-older-than 14d";
   };
   virtualisation.docker.enable = true;
+  services.upower = {
+    enable = true;
+    percentageLow = 20;
+    percentageCritical = 5;
+    percentageAction = 4;
+    criticalPowerAction = "Hibernate";
+  };
 
   # ─── Networking ─────────────────────────────────────────────────────────
   networking.hostName = "lappy";

@@ -11,7 +11,7 @@ Row {
     }
     required property string screenName
     spacing: 16
-    ArchIcon {
+    Icon {
         id: archIcon
         screenName: root.screenName
     }

@@ -18,7 +18,7 @@ Rectangle {
         id: icon
         height: 24
         width: 24
-        source: "../../icons/arch-linux-white.svg"
+        source: "../../icons/nixos.svg"
         anchors.centerIn: parent
         smooth: true
     }
