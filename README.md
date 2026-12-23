@@ -22,7 +22,7 @@ nix-config/
 - **Bibata** cursor, **FiraCode Nerd Font**
 - **Bluetooth** + **blueman**
 - **Thunar** file manager (with trash/USB mounting + thumbnails)
-- **Ghostty** terminal, **zsh** + **oh-my-zsh**, **fastfetch**
+- **Ghostty** terminal, **zsh** + **oh-my-zsh** + **starship** prompt (in `home.nix`), **fastfetch**
 - **Zed** editor, **Firefox**
 - **MuseScore 4**, **Audacity**, **ffmpeg**
 - **Discord** (laptop only)

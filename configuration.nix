@@ -65,17 +65,13 @@ in
   };
   security.sudo.wheelNeedsPassword = true;
 
-  # ─── Shell: zsh + oh-my-zsh ─────────────────────────────────────────────
+  # ─── Shell: zsh (oh-my-zsh, plugins, starship, aliases: see home.nix) ───
   programs.zsh = {
-    enable = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-    ohMyZsh = {
-      enable = true;
-      theme = "robbyrussell";
-      plugins = [ "git" "sudo" "command-not-found" ];
-    };
+    enable = true;                # still required: zsh is the login shell
+    enableGlobalCompInit = false; # oh-my-zsh in home.nix runs compinit itself
   };
+  # completions for system packages, as Home Manager's zsh module asks for
+  environment.pathsToLink = [ "/share/zsh" ];
 
   # ─── Desktop: Hyprland ──────────────────────────────────────────────────
   programs.hyprland = {
@@ -172,26 +168,6 @@ in
   programs.thunderbird = {
     enable = true;
     languagePacks = [ "de" "en-GB" ];
-  };
-
-  programs.starship = {
-    enable = true;
-    enableZshIntegration = true;
-
-    settings = {
-      add_newline = false;
-      command_timeout = 1300;
-      scan_timeout = 50;
-      format = "$username$hostname$directory$git_branch$git_status$nix_shell$character";
-      character = {
-        success_symbol = "[❯](bold green)";
-        error_symbol = "[❯](bold red)";
-      };
-      nix_shell = {
-        symbol = " ";
-        format = "[$symbol]($style)";
-      };
-    };
   };
 
   # ─── Music & media ──────────────────────────────────────────────────────
