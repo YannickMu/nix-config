@@ -73,6 +73,7 @@ in
     "hypr/hypridle.conf".source = ./hypr/hypridle.conf;
     "ghostty/config.ghostty".source = ./ghostty/config.ghostty;
     "wallpaper/wallpaper.gif".source = ./wallpaper/wallpaper.gif;
+    ".vimrc".source = ./config/.vimrc;
   };
   xdg.configFile."Quickshell" = {
     source = ./quickshell;
