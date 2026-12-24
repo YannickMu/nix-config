@@ -3,6 +3,7 @@
 let
   # ─── EDIT ME ────────────────────────────────────────────────────────────
   username = "smuely";      # your Linux user name
+  passwordHash = "$6$Tbu0XAAjw98Fq.XH$yXUo1fAT0hvxY9Jd38.A1/OQMFkFxBDCHOo/W3XfoVAbL4IyC2mjWNFdfw5VxuU3BOgIzsr/Z5BDjG2EsEYNG";
   timezone = "Europe/Zurich"; # TODO: set your actual timezone
   consoleKeyMap = "de_CH-latin1"; # text console + LUKS passphrase prompt (kbd keymap name)
   xkbLayout = "ch";               # X11/xkb layout name (Swiss German); Hyprland needs kb_layout in hyprland.conf
@@ -26,6 +27,12 @@ in
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # megabytes (8 GiB)
+    }
+  ];
   virtualisation.docker.enable = true;
   services.upower = {
     enable = true;
@@ -59,6 +66,7 @@ in
   # ─── User ───────────────────────────────────────────────────────────────
   users.users.${username} = {
     isNormalUser = true;
+    initialHashedPassword = "${passwordHash}";
     extraGroups = [ "wheel" "networkmanager" "audio" "video" ];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keys = sshKeys;
@@ -135,6 +143,7 @@ in
     keepassxc
     quickshell
     htop
+    nwg-displays
 
     # Music & media
     musescore    # MuseScore 4

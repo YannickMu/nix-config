@@ -55,7 +55,12 @@ in
     };
   };
 
-  home.packages = with pkgs; [ eza bat lazydocker ];
+  home.packages = with pkgs; [ 
+    eza
+    bat
+    lazydocker
+    signal-desktop
+  ];
   home.sessionPath = [ "$HOME/.local/bin" ];
 
   # ─── Config files ───────────────────────────────────────────────────────
