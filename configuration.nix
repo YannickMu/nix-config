@@ -142,6 +142,7 @@ in
     obsidian
     keepassxc
     quickshell
+    cava        # audio visualizer, feeds the Quickshell bars over the wallpaper
     htop
     nwg-displays
     cifs-utils

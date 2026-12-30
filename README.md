@@ -18,6 +18,9 @@ nix-config/
 - **Hyprland** (Wayland compositor) + wofi launcher, grim/slurp screenshots
 - **hyprlock** screen lock + **hypridle** idle daemon
 - **awww** wallpaper daemon (animated GIFs supported; formerly `swww`)
+- **Quickshell** bar + music pop-out, plus a **cava** visualizer over the
+  wallpaper while music plays (not YouTube or tracks without an artist; rules
+  in `quickshell/modules/singletons/Music.qml`)
 - **swaync** notifications (`notify-send` via libnotify), **wlogout** power menu
 - **Bibata** cursor, **FiraCode Nerd Font**
 - **Bluetooth** + **blueman**
