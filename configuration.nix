@@ -144,6 +144,7 @@ in
     quickshell
     htop
     nwg-displays
+    cifs-utils
 
     # Music & media
     musescore    # MuseScore 4
