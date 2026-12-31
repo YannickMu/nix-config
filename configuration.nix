@@ -149,6 +149,7 @@ in
 
     # Music & media
     musescore    # MuseScore 4
+    muse-sounds-manager # MuseSounds
     audacity
     ffmpeg
 
